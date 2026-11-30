@@ -42,7 +42,6 @@ Kent WJ, Zweig AS, Barber G, Hinrichs AS, Karolchik D. BigWig and BigBed: enabli
   as an attribute (handle_pte). Do not change this value directly!
 }
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
 
 \seealso{See \code{\link{unload.bigWig}} to safely unload a bigWig}
 

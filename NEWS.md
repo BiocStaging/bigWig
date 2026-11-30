@@ -28,4 +28,6 @@
 
 ## bigWig 0.2-9 (2014-11-20)
 
-* Original CRAN release by André Luís Martins.
+* Original release by André Luís Martins (Cornell University).
+  Distributed via GitHub at https://github.com/andrelmartins/bigWig;
+  not submitted to CRAN.

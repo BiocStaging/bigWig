@@ -57,7 +57,6 @@ bed6.step.bpQuery.bigWig(bw.plus, bw.minus, bed6, step,
   \item{follow.strand}{logical value; if TRUE, results vectors/rows corresponding to minus strand queries are reversed.}
 }
 \details{
-%%  ~~ If necessary, more details than the description above ~~
 \code{step.bpQuery.bigWig} can be used to, efficiently, collect chromosome-wide values by passing NULL as the \code{start} and \code{end} arguments.
 
 }
@@ -65,7 +64,6 @@ bed6.step.bpQuery.bigWig(bw.plus, bw.minus, bed6, step,
 
 \author{André Luís Martins}
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
 
 \seealso{See \code{\link{load.bigWig}} to load a bigWig.}
 

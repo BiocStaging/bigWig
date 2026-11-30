@@ -38,7 +38,7 @@ metaprofile.bigWig(bed, bw.plus, bw.minus = NULL, step = 1, name = "Signal",
   \item{...}{extra arguments to be passed to matrix.op and/or profile.op.}
 }
 
-\value{*.profile functions return a list with 'top', 'middle' and 'bottom' profiles and the 'step' value if present as an attribute in the input matrix. 'step' item is required for the \code{plot.profile.bigWig} function. profile.bigWig returns a list with 'name', 'X0' (= 0), 'step' and the 'top', 'middle' and 'bottom' profiles.
+\value{Profile functions return a list with components \code{top}, \code{middle}, and \code{bottom} (numeric vectors of equal length) and \code{step} (integer, in base pairs) if the input matrix carried a \code{step} attribute. \code{metaprofile.bigWig} additionally returns \code{name} and \code{X0} (anchor position, in steps from the left edge, currently always 0).
 }
 
 \author{André Luís Martins}

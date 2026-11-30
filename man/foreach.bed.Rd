@@ -35,7 +35,6 @@ foreach.bed(bed, func, envir = parent.frame())
 \note{Remember to use <<- when doing assignments of variables outside
   the loop.}
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
 
 \examples{
 #
@@ -53,6 +52,10 @@ sizes.bed <- function(bed) {
 
   return(sizes)
 }
+
+bed <- data.frame(chrom = "chr1", start = c(0L, 100L), end = c(50L, 200L),
+                  stringsAsFactors = FALSE)
+sizes.bed(bed)
 }
 % Add one or more standard keywords, see file 'KEYWORDS' in the
 % R documentation directory.

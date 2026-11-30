@@ -1,37 +1,36 @@
 bigWig
 ======
-[![Build Status](https://travis-ci.org/andrelmartins/bigWig.svg?branch=master)](https://travis-ci.org/andrelmartins/bigWig)
 
-R interface to query UCSC bigWig files
+R interface to query UCSC bigWig files.
 
-Compilation
-===========
+## Installation
 
-Simply do:
+Install from Bioconductor (once accepted):
 
-				R CMD INSTALL bigWig
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install("bigWig")
+```
 
-By default, the CPU architecture used is the one used to build R (R.version$arch), unless the environment variable MACHTYPE is defined. If you need to specify a different architecture, export the environment variable MACHTYPE before compiling.
-The default MACHTYPE is often a long string: "i386-redhat-linux-gnu" which will not function correctly in this build environment.
-It needs to be something simple such as one of:
+Install the development version from GitHub:
 
-        i386 i686 sparc alpha x86_64 ppc etc ...
+```r
+if (!requireNamespace("remotes", quietly = TRUE))
+    install.packages("remotes")
+remotes::install_github("guertinlab/bigWig")
+```
 
-with no other alpha characters such as: -
-To determine what your system reports itself as, try the uname options:  'uname -m' or 'uname -p' or 'uname -a' on your command line.  If necessary set this environment variable.
+## Usage
 
-Do this under the bash shell as so:
+See `vignette("bigWig", package = "bigWig")` for a worked example.
 
-       MACHTYPE=something
-       export MACHTYPE
+## License
 
-or under tcsh as so:
+BSD 3-clause. The bundled UCSC jkweb library (`src/jkweb`) is copyright
+Jim Kent and Regents of the University of California.
 
-       setenv MACHTYPE something
+## References
 
-Copyrights
-==========
-
-The code in src/jkweb is Copyright (c) 2000-2002 Jim Kent (c) 2003-2014 Regents of the University of California.  All other code is Copyright (c) 2012-2014 Cornell University.
-
-See bigWig/DESCRIPTION, bigWig/LICENSE, bigWig/src/jkweb/README, bigWig/src/jkweb/LICENSE for license details.
+Kent WJ, et al. BigWig and BigBed: enabling browsing of large distributed
+data sets. *Bioinformatics*. 2010;26(17):2204-7.

@@ -11,21 +11,19 @@ query.bigWig(bigWig, chrom, start, end, clip = TRUE)
 \arguments{
   \item{bigWig}{a bigWig object to be queried.}
   \item{chrom}{the chromosome to which the query interval belongs to.}
-  \item{start}{the start of the query interval (zero-based, left open
-    coordinates like in BED files).}
-  \item{end}{the end of the query interval (zero-baed, left open
-    coordinates like in BED ifles).}
+  \item{start}{the start of the query interval (zero-based, half-open coordinates like BED (0-based, open on left)).}
+  \item{end}{the end of the query interval (zero-based, half-open coordinates like BED (0-based, open on left)).}
   \item{clip}{logical value; if TRUE bigWig regions are clipped to the query interval.}
 }
 
-\value{Returns a N by 3 matrix with columns (start, end, value) where N
-  is the number of intervals contained in the bigWig file that intersect
-  with the query interval. Result coordinates are clipped to the query 
-  interval (unless \code{clip == FALSE}).}
+\value{Returns an N x 3 matrix with columns (start, end, value) where N
+  is the number of intervals that overlap the query. Coordinates are
+  zero-based, half-open (same convention as BED): \code{start} is
+  inclusive, \code{end} is exclusive. Result coordinates are clipped to
+  the query interval (unless \code{clip == FALSE}).}
 
 \author{André Luís Martins}
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
 
 \seealso{See \code{\link{load.bigWig}} to load a bigWig.}
 

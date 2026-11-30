@@ -38,8 +38,6 @@
 bw <- load.bigWig(system.file("extdata", "test_probe_bp.bigWig", package = "bigWig"))
 bed <- data.frame(chrom = "chrP", start = 0L, end = 50L)
 prof <- metaprofile.bigWig(bed, bw)
-\donttest{
-  plot(prof)
-}
+plot(prof)
 unload.bigWig(bw)
 }

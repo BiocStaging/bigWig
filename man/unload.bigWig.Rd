@@ -15,7 +15,6 @@ unload.bigWig(bigWig)
 
 \author{André Luís Martins}
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
 
 \seealso{See \code{\link{load.bigWig}} to load a bigWig.}
 

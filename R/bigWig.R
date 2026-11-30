@@ -54,4 +54,5 @@ print.bigWig <- function(x, ...) {
   cat(" min: ", x$min, "\n")
   cat(" max: ", x$max, "\n")
   cat(" std: ", x$std, "\n")
+  invisible(x)
 }

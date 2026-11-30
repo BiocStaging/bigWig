@@ -1,6 +1,5 @@
 \name{print.bigWig}
 \alias{print.bigWig}
-\alias{print}
 
 \title{Print Information on bigWig Files}
 \description{Print information on loaded UCSC bigWig files.}

@@ -57,7 +57,6 @@ bed6.step.probeQuery.bigWig(bw.plus, bw.minus, bed6, step,
 
 \author{André Luís Martins}
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
 
 \seealso{See \code{\link{load.bigWig}} to load a bigWig.}
 

@@ -60,7 +60,6 @@ By convention, a mappability bigWig indicates mappable positions as 0 and unmapp
 
 \author{André Luís Martins}
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
 
 \seealso{See \code{\link{load.bigWig}} to load a bigWig.}
 
@@ -70,12 +69,9 @@ By convention, a mappability bigWig indicates mappable positions as 0 and unmapp
 \keyword{ bpQuery }% __ONLY ONE__ keyword per line
 
 \examples{
-## bwMap requires a mappability bigWig file (values 0/1 per position).
-## The following illustrates typical usage with such a file:
-\donttest{
-  bwmap <- load.bwMap("mappability.bigWig", read.len = 50,
-                      read.left.edge = TRUE)
-  print(bwmap)
-  unload.bwMap(bwmap)
-}
+## bwMap.bigWig marks one position (chr1:105-106) as unmappable
+f <- system.file("extdata", "bwMap.bigWig", package = "bigWig")
+bwmap <- load.bwMap(f, read.len = 30, read.left.edge = FALSE)
+print(bwmap)
+unload.bwMap(bwmap)
 }
