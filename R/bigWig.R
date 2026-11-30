@@ -6,7 +6,14 @@ load.bigWig <- function(filename, udcDir=NULL) {
   if (!is.null(udcDir)) {
     udcDir <- path.expand(udcDir)
   }
-  res <- .Call(bigWig_load, path.expand(filename), udcDir)
+  filename <- path.expand(filename)
+  # For local files, check existence before passing to C layer
+  # (remote URLs starting with http/https/ftp are handled by jkweb's udc)
+  if (!grepl("^(https?|ftp)://", filename) && !file.exists(filename))
+    stop("bigWig file not found: ", filename)
+  res <- .Call(bigWig_load, filename, udcDir)
+  if (is.null(res))
+    stop("Failed to load bigWig file: ", filename)
   class(res) <- "bigWig"
   return(res)
 }

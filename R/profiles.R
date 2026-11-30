@@ -37,7 +37,7 @@ subsampled.quantiles.metaprofile <- function(mat, quantiles = c(0.875, 0.5, 0.12
   for (i in seq_len(n.samples)) {
     idx <- sample(N, size=K, replace=FALSE)
     
-    result[i, ] = colMeans(mat[idx, ], na.rm = TRUE)
+    result[i, ] <- colMeans(mat[idx, , drop = FALSE], na.rm = TRUE)
   }
   
   # propagate step attribute
@@ -55,7 +55,7 @@ confinterval.metaprofile <- function(mat, alpha = 0.05) {
     sdev / sqrt(M)
   })
   
-  delta <- pnorm(1 - alpha/2) * sderrs
+  delta <- qnorm(1 - alpha/2) * sderrs
   
   # add step if present
   if (!is.null(attr(mat, "step")))
@@ -93,7 +93,11 @@ bootstrapped.confinterval.metaprofile <- function(mat, alpha = 0.05, n.samples =
 # . top, middle, bottom vectors
 #
 
-metaprofile.bigWig <- function(bed, bw.plus, bw.minus = NULL, step = 1, name = "Signal", matrix.op = NULL, profile.op = subsampled.quantiles.metaprofile, ...) {
+metaprofile.bigWig <- function(bed, bw.plus, bw.minus = NULL, step = 1,
+                               name = "Signal",
+                               matrix.op = NULL, matrix.args = list(),
+                               profile.op = subsampled.quantiles.metaprofile,
+                               profile.args = list()) {
   #
   # 1. collect data
   N <- dim(bed)[2]
@@ -110,11 +114,11 @@ metaprofile.bigWig <- function(bed, bw.plus, bw.minus = NULL, step = 1, name = "
   #
   # 2. apply matrix transformation
   if (!is.null(matrix.op))
-    mat <- matrix.op(mat, ...)
+    mat <- do.call(matrix.op, c(list(mat, step = step), matrix.args))
   
   #
   # 3. apply profile operation
-  result <- profile.op(mat, ...)
+  result <- do.call(profile.op, c(list(mat), profile.args))
   
   #
   # 4. create result

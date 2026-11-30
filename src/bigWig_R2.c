@@ -48,7 +48,7 @@ bigWig_t * bigWig_for_chrom(SEXP obj, const char * chrom) {
     /* create path string */
     slen = strlen(chrom) + strlen(CHAR(prefix)) + strlen(CHAR(suffix)) + 1;
     path = R_alloc(slen, sizeof(char));
-    sprintf(path, "%s%s%s", CHAR(prefix), chrom, CHAR(suffix));
+    snprintf(path, slen, "%s%s%s", CHAR(prefix), chrom, CHAR(suffix));
     
     /* open file */
     err = errCatchNew();
