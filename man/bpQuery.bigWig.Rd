@@ -42,8 +42,8 @@ bed6.step.bpQuery.bigWig(bw.plus, bw.minus, bed6, step,
   \item{bw.plus}{same as 'bw', but for use with plus strand queries.}
   \item{bw.minus}{same as 'bw', but for use with minus strand queries.}
   \item{chrom}{the chromosome to which the query interval belongs to.}
-  \item{start}{the start of the query interval (zero-based, left open coordinates like in BED files). In \code{step.bpQuery.bigWig} it can be NULL, indicating a full chromosome query.}
-  \item{end}{the end of the query interval (zero-baed, left open coordinates like in BED files). In \code{step.bpQuery.bigWig} it can be NULL, indicating a full chromosome query.}
+  \item{start}{the start of the query interval in zero-based, half-open coordinates (same as BED: start is inclusive). In \code{step.bpQuery.bigWig} it can be NULL, indicating a full chromosome query.}
+  \item{end}{the end of the query interval in zero-based, half-open coordinates (same as BED: end is exclusive). In \code{step.bpQuery.bigWig} it can be NULL, indicating a full chromosome query.}
   \item{strand}{+ or - character indicating the strand of the supplied coordinates.}
   \item{bed}{data.frame with 'chrom', 'start' and 'end' coordinates as found in a BED3 file. Further columns are ignored.}
   \item{bed6}{data.frame with 'chrom', 'start', 'end' and 'strand' (column 6) information as found in a BED6 file. Other columns are ignored.}
